@@ -1,0 +1,134 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar color="success">
+        <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+
+        <ion-title>Beranda Driver</ion-title>
+
+        <ion-buttons slot="end">
+            <ion-button (click)="goToProfile()">
+                <ion-icon slot="icon-only" name="person-circle"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+        <div>
+            <h2>Halo, {{ namaDriver }} 🕶️</h2>
+            <p style="color: #666; margin-top: -5px;">Status:
+                <span [style.color]="isOnline ? 'green' : 'red'" style="font-weight: bold;">
+          {{ isOnline ? (adaOrderan ? 'Sedang Menjalankan Tugas' : 'Mencari Orderan...') : 'Offline' }}
+        </span>
+            </p>
+        </div>
+
+        <div style="text-align: center;">
+            <ion-toggle [(ngModel)]="isOnline" (ionChange)="toggleStatus()" color="success" [disabled]="adaOrderan">
+            </ion-toggle>
+            <p style="margin: 0; font-size: 11px; color: #888;">{{ isOnline ? 'ON' : 'OFF' }}</p>
+        </div>
+    </div>
+
+    <ion-card color="light" style="margin: 20px 0; border-left: 5px solid var(--ion-color-success);">
+        <ion-card-content>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="margin: 0; font-size: 12px; color: #666;">Pendapatan Hari Ini</p>
+                    <h2 style="margin: 5px 0 0 0; font-weight: bold; color: #000;">Rp {{ saldo | number:'1.0-0' }}</h2>
+                </div>
+                <ion-icon name="wallet" style="font-size: 32px;" color="success"></ion-icon>
+            </div>
+        </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="isOnline && !adaOrderan" style="text-align: center; padding: 40px 20px; border: 2px dashed #00aa5b; border-radius: 10px; margin-top: 20px; margin-bottom: 20px;">
+        <ion-spinner name="pulse" color="success" style="transform: scale(1.5);"></ion-spinner>
+        <h4 style="margin-top: 20px; color: #555;">Menunggu pesanan masuk...</h4>
+        <p style="font-size: 13px; color: #999;">Tetap buka halaman ini dan pastikan GPS Anda aktif mendeteksi lokasi.</p>
+    </div>
+
+    <ion-card *ngIf="isOnline && adaOrderan" color="light" style="margin-top: 20px; margin-bottom: 20px;">
+        <ion-card-header color="success">
+            <ion-card-title style="font-size: 16px;">🚕 Pesanan Sedang Berjalan</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+            <div id="mapDriver" style="height: 200px; width: 100%; border-radius: 8px; margin-bottom: 10px;"></div>
+            <p><strong>Detail Rute:</strong> {{ detailTrip }}</p>
+            <ion-button expand="block" color="success" (click)="selesaiMengantar()">Selesai</ion-button>
+        </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="!isOnline" style="text-align: center; padding: 40px 20px; background-color: #f9f9f9; border-radius: 10px; margin-top: 20px; margin-bottom: 20px;">
+        <ion-icon name="moon" style="font-size: 48px; color: #aaa;"></ion-icon>
+        <h4 style="margin-top: 10px; color: #777;">Anda sedang beristirahat</h4>
+        <p style="font-size: 13px; color: #999;">Aktifkan tombol toggle di atas untuk mulai menerima pekerjaan.</p>
+    </div>
+
+    <h3 style="font-weight: bold; margin-top: 30px; font-size: 16px; color: #333;">Aktivitas & Informasi</h3>
+
+    <ion-segment [(ngModel)]="segmenAktif" color="success" style="margin-bottom: 15px;">
+        <ion-segment-button value="perjalanan">
+            <ion-label>Perjalanan</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="pendapatan">
+            <ion-label>Pendapatan</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="inbox">
+            <ion-label>Kontak Masuk</ion-label>
+        </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="segmenAktif === 'perjalanan'">
+        <ion-list lines="inset" *ngIf="riwayatPerjalanan.length > 0">
+            <ion-item *ngFor="let item of riwayatPerjalanan">
+                <ion-icon slot="start" name="bicycle-outline" color="success"></ion-icon>
+                <ion-label>
+                    <h2>{{ item.rute }}</h2>
+                    <p>{{ item.tanggal }}</p>
+                </ion-label>
+                <span slot="end" style="color: green; font-weight: bold; font-size: 13px;">{{ item.status }}</span>
+            </ion-item>
+        </ion-list>
+        <div *ngIf="riwayatPerjalanan.length === 0" style="text-align: center; color: #888; padding: 20px;">
+            Belum ada riwayat perjalanan hari ini.
+        </div>
+    </div>
+
+    <div *ngIf="segmenAktif === 'pendapatan'">
+        <ion-list lines="inset" *ngIf="riwayatPendapatan.length > 0">
+            <ion-item *ngFor="let untung of riwayatPendapatan">
+                <ion-icon slot="start" name="cash-outline" color="warning"></ion-icon>
+                <ion-label>
+                    <h2>{{ untung.keterangan }}</h2>
+                    <p>{{ untung.tanggal }}</p>
+                </ion-label>
+                <h3 slot="end" style="color: #000; font-weight: bold; font-size: 14px;">+Rp {{ untung.jumlah | number:'1.0-0' }}</h3>
+            </ion-item>
+        </ion-list>
+        <div *ngIf="riwayatPendapatan.length === 0" style="text-align: center; color: #888; padding: 20px;">
+            Belum ada catatan pendapatan masuk.
+        </div>
+    </div>
+
+    <div *ngIf="segmenAktif === 'inbox'">
+        <ion-list lines="inset" *ngIf="kotakMasuk.length > 0">
+            <ion-item *ngFor="let pesan of kotakMasuk" (click)="bacaPesan(pesan)" [style.--background]="pesan.dibaca ? 'transparent' : '#f0fff5'">
+                <ion-icon slot="start" [name]="pesan.dibaca ? 'mail-open-outline' : 'mail-outline'" [color]="pesan.dibaca ? 'medium' : 'success'"></ion-icon>
+                <ion-label>
+                    <h2 [style.font-weight]="pesan.dibaca ? 'normal' : 'bold'">{{ pesan.judul }}</h2>
+                    <p style="white-space: normal; color: #444; margin-top: 4px;">{{ pesan.pesan }}</p>
+                    <p style="font-size: 11px; margin-top: 4px;">{{ pesan.tanggal }}</p>
+                </ion-label>
+                <ion-badge color="danger" slot="end" *ngIf="!pesan.dibaca">Baru</ion-badge>
+            </ion-item>
+        </ion-list>
+
+        <div *ngIf="kotakMasuk.length === 0" style="text-align: center; color: #888; padding: 20px;">
+            Kotak masuk Anda kosong.
+        </div>
+    </div>
+
+</ion-content>

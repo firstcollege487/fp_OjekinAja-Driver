@@ -1,0 +1,22 @@
+.user-welcome {
+  --background: #fdfdfd;
+
+  .welcome-header {
+    text-align: center;
+    margin: 40px 0;
+    .app-logo { width: 120px; margin-bottom: 10px; }
+    .title { font-weight: 800; color: #4CAF50; } // Hijau standar User
+  }
+
+  .policy-card {
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .next-btn-user {
+    --background: #4CAF50;
+    --background-activated: #388E3C;
+    height: 50px;
+    margin: 16px;
+  }
+}

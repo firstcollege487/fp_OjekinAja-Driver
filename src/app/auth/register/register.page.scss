@@ -1,0 +1,92 @@
+.form-container {
+    padding: 16px;
+    position: relative;
+    z-index: 10;
+}
+
+.welcome-text {
+    text-align: center;
+    margin: 20px 0 30px;
+    h2 {
+        font-weight: bold;
+        color: #333333;
+        margin-bottom: 6px;
+    }
+    p {
+        color: #666666;
+        font-size: 14px;
+        margin: 0;
+    }
+}
+
+.profile-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    .profile-circle {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        border: 2px dashed #cccccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .placeholder {
+            text-align: center;
+            color: #777777;
+            ion-icon {
+                font-size: 28px;
+            }
+            p {
+                margin: 4px 0 0;
+                font-size: 11px;
+                color: #777777;
+            }
+        }
+    }
+    .upload-hint {
+        font-size: 12px;
+        color: #999999;
+        margin-top: 8px;
+    }
+}
+
+.input-group {
+    margin-bottom: 15px;
+    ion-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #444444;
+        font-size: 14px;
+    }
+}
+
+.custom-input {
+    --background: #f8f8f8;
+    --color: #1e1e1e;
+    border-radius: 12px;
+    border: 1px solid #eeeeee;
+    overflow: hidden;
+    ion-input,
+    ion-select {
+        padding-left: 8px !important;
+    }
+}
+
+.main-btn {
+    height: 50px;
+    font-weight: bold;
+    margin-top: 24px;
+}

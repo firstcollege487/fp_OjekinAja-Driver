@@ -1,0 +1,38 @@
+<ion-content class="ion-padding">
+  <div class="welcome-header">
+    <h1 class="title">Selamat Datang</h1>
+    <p class="subtitle">Silakan baca kebijakan kami untuk melanjutkan.</p>
+  </div>
+
+  <ion-card class="policy-card">
+    <ion-card-content>
+      <div class="policy-scroll">
+        <h3>Kebijakan Privasi & Ketentuan</h3>
+        <p>Dengan menggunakan aplikasi <b>OjekinAja</b>, Anda menyetujui poin-poin berikut:</p>
+        <ul>
+          <li>Data lokasi Anda digunakan untuk menghubungkan dengan driver terdekat.</li>
+          <li>Kami melindungi informasi pribadi Anda dengan enkripsi standar industri.</li>
+          <li>Pengguna wajib menjaga etika dan sopan santun selama perjalanan.</li>
+        </ul>
+        <p><i>(Baca selengkapnya di dokumen lengkap kami...)</i></p>
+      </div>
+
+      <ion-item lines="none" class="checkbox-item">
+        <ion-checkbox slot="start" [(ngModel)]="isAccepted" name="terms"></ion-checkbox>
+        <ion-label class="ion-text-wrap">
+          <small>Saya setuju dengan Ketentuan Layanan & Kebijakan Privasi</small>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <ion-button expand="block" shape="round" class="next-btn" 
+                [disabled]="!isAccepted" (click)="goLogin()">
+      Next
+      <ion-icon slot="end" name="arrow-forward-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

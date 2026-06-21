@@ -1,0 +1,48 @@
+.user-container {
+  padding-top: 10px;
+  
+  h2 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+  }
+}
+
+// Desain Kotak Wadah Ikon Menu Utama
+.icon-box {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.92); // Efek membal saat ditekan di HP
+  }
+}
+
+// Background Warna Ikon Menu Gocar, Goride, Gosend
+.bg-green { background-color: #00aa5b; }
+.bg-blue  { background-color: #00aade; }
+.bg-pink  { background-color: #ff00bf; }
+
+ion-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  letter-spacing: 0.3px;
+}
+
+.custom-search {
+  --background: #f4f5f8;
+  --border-radius: 10px;
+  padding: 0 8px 8px 8px;
+}

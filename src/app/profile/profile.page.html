@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar color="success">
+        <ion-buttons slot="start">
+            <ion-button (click)="goToHomeDriver()">
+                <ion-icon name="arrow-back"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>Profil Mitra Driver</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    <div style="text-align: center; padding: 20px;">
+        <ion-avatar style="width: 100px; height: 100px; margin: 0 auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer;" (click)="fileInput.click()">
+            <img [src]="photoPreview || 'https://ionicframework.com/docs/img/demos/avatar.svg'" />
+        </ion-avatar>
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+        <p style="font-size: 11px; color: gray; margin-top: 5px;">Klik avatar untuk ganti foto</p>
+
+        <h3 style="font-weight: 600; margin-top: 5px;">{{ driverProfile.driver_nama }}</h3>
+        <ion-badge color="warning">Saldo: Rp {{ driverProfile.saldo.toLocaleString('id-ID') }}</ion-badge>
+    </div>
+
+    <ion-card style="border-radius: 12px; margin: 0 8px 20px 8px;">
+        <ion-card-content style="padding: 0 10px;">
+            <input type="file" id="fileInput" (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+            <ion-item lines="inset">
+                <ion-label color="medium">Nama</ion-label>
+                <ion-text>{{ driverProfile.driver_nama }}</ion-text>
+            </ion-item>
+            <ion-item lines="inset">
+                <ion-label color="medium">Email</ion-label>
+                <ion-text>{{ driverProfile.email }}</ion-text>
+            </ion-item>
+            <ion-item lines="inset">
+                <ion-label color="medium">HP</ion-label>
+                <ion-text>{{ driverProfile.phone_number }}</ion-text>
+            </ion-item>
+            <ion-item lines="none">
+                <ion-label color="medium">Plat</ion-label>
+                <ion-text>{{ driverProfile.nomor_plat }}</ion-text>
+            </ion-item>
+        </ion-card-content>
+    </ion-card>
+
+    <div class="ion-padding-horizontal">
+        <ion-button expand="block" shape="round" color="secondary" (click)="editProfilDriver()">Edit Data Profil</ion-button>
+        <ion-button expand="block" shape="round" color="danger" (click)="logout()">Keluar</ion-button>
+    </div>
+</ion-content>

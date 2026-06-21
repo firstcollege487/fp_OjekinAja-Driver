@@ -1,0 +1,56 @@
+{
+  "project_info": {
+    "project_number": "727600635154",
+    "firebase_url": "https://ojekinaja-backend-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ojekinaja-backend",
+    "storage_bucket": "ojekinaja-backend.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:727600635154:android:11f827c6c6ecfca2c2a7cb",
+        "android_client_info": {
+          "package_name": "com.ojekinaja.driver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "727600635154-38q7c69od64043boa6kj0acorikakadb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ojekinaja.driver",
+            "certificate_hash": "95a04ea658df0fdb91b0c006493d8d7086d38589"
+          }
+        },
+        {
+          "client_id": "727600635154-kc2g99igpp24lgltd61vl77c5j5ld9r0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ojekinaja.driver",
+            "certificate_hash": "e49557c544d12bc2da05a8a02570211e9c890172"
+          }
+        },
+        {
+          "client_id": "727600635154-t25p1l43d9igfc2pgfu0ecekfmvmrmfr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfjN6t6jnWdwzk_Grqn2cyjM_FcT2hGlU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "727600635154-t25p1l43d9igfc2pgfu0ecekfmvmrmfr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

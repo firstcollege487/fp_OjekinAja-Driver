@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+    <ion-toolbar color="success">
+        <!-- Menggunakan warna hijau khas driver -->
+        <div style="display:flex;align-items:center;gap:10px;padding-left:8px;">
+            <img src="assets/img/gambar.png" alt="OjekinAja Logo" style="height:34px;border-radius:6px;" />
+            <ion-title>Login Driver Mitra</ion-title>
+        </div>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div id="container">
+        <div class="card-wrapper">
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>
+                        <ion-icon name="bicycle-outline"></ion-icon> Sign In Driver
+                    </ion-card-title>
+                    <ion-card-subtitle>Masuk untuk mulai menerima orderan</ion-card-subtitle>
+                </ion-card-header>
+
+                <ion-card-content>
+                    <ion-input name="email" [(ngModel)]="email" type="email" label="Email Driver" label-placement="floating" fill="outline" placeholder="driver@mail.com">
+                    </ion-input>
+
+                    <br />
+
+                    <ion-input name="password" [(ngModel)]="password" type="password" label="Password" label-placement="floating" fill="outline" placeholder="Masukkan password">
+                    </ion-input>
+
+                    <br />
+
+                    <ion-button (click)="goLogin()" shape="round" expand="block" color="success">
+                        <ion-icon slot="start" name="log-in-outline"></ion-icon>
+                        Login Sebagai Driver Mitra
+                    </ion-button>
+
+                    <ion-button (click)="goRegister()" shape="round" expand="block" fill="clear" color="medium">
+                        <ion-icon name="person-add-outline" slot="start"></ion-icon> Daftar Mitra Driver Baru
+                    </ion-button>
+                </ion-card-content>
+            </ion-card>
+        </div>
+    </div>
+</ion-content>

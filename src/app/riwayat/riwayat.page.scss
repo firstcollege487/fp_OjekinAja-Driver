@@ -1,0 +1,38 @@
+ion-segment {
+  --background: transparent;
+  
+  ion-segment-button {
+    font-weight: 600;
+    font-size: 13px;
+  }
+}
+
+.text-subtitle {
+  color: var(--ion-color-medium); 
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+ion-item {
+  --padding-start: 4px;
+  
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+  }
+  
+  p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+  }
+}
+
+.price-note {
+  font-weight: bold; 
+  font-size: 15px;
+}

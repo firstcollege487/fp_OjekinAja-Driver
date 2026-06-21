@@ -1,0 +1,95 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar color="success">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="login-driver"></ion-back-button>
+        </ion-buttons>
+        <div style="display:flex;align-items:center;gap:10px;padding-left:8px;">
+            <img src="assets/img/gambar.png" alt="Ojekin Logo" style="height:32px;border-radius:6px;" />
+            <ion-title>Daftar Mitra Driver</ion-title>
+        </div>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+    <div class="form-container">
+        <div class="welcome-text">
+            <h2>Gabung Mitra Driver</h2>
+            <p>Lengkapi berkas data diri kendaraan Anda untuk mulai bekerja</p>
+        </div>
+
+        <div class="profile-upload-container">
+            <div class="profile-circle" (click)="profileInput.click()">
+                <img *ngIf="photoPreview" [src]="photoPreview" alt="Preview Foto" />
+                <div *ngIf="!photoPreview" class="placeholder">
+                    <ion-icon name="camera-outline"></ion-icon>
+                    <p>Foto Profil</p>
+                </div>
+                <input #profileInput type="file" (change)="onProfileSelected($event)" accept="image/*" style="display: none;" />
+            </div>
+            <p class="upload-hint">Klik lingkaran untuk unggah foto wajah</p>
+        </div>
+
+        <ion-list lines="none">
+            <div class="input-group">
+                <ion-label>Nama Lengkap</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="text" placeholder="Masukkan nama lengkap" [(ngModel)]="registerData.driver_nama"></ion-input>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Email Mitra</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="email" placeholder="driver.contoh@gmail.com" [(ngModel)]="registerData.email"></ion-input>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Nomor Telepon</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="tel" placeholder="Contoh: 081234567xxx" [(ngModel)]="registerData.phone_number"></ion-input>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Password</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="password" placeholder="Buat password keamanan" [(ngModel)]="registerData.password"></ion-input>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Jenis Layanan</ion-label>
+                <ion-item class="custom-input">
+                    <ion-select placeholder="Pilih Layanan Anda" [(ngModel)]="registerData.tipe_kendaraan" interface="popover" style="width: 100%;">
+                        <ion-select-option value="GORIDE">🏍️ GoRide (Sepeda Motor)</ion-select-option>
+                        <ion-select-option value="GOCAR">🚗 GoCar (Mobil)</ion-select-option>
+                        <ion-select-option value="GOSEND">✈️ GoSend (Kurir Barang)</ion-select-option>
+                    </ion-select>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Plat Nomor Kendaraan</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="text" placeholder="Contoh: B 1234 ABC" [(ngModel)]="registerData.nomor_plat" (ionInput)="toUpper($event)"></ion-input>
+                </ion-item>
+            </div>
+
+            <div class="input-group">
+                <ion-label>Nomor Surat Izin Mengemudi (SIM)</ion-label>
+                <ion-item class="custom-input">
+                    <ion-input type="text" placeholder="Masukkan 12 digit nomor SIM" [(ngModel)]="registerData.sim_number"></ion-input>
+                </ion-item>
+            </div>
+        </ion-list>
+
+        <ion-button expand="block" shape="round" color="success" class="main-btn" (click)="finish()">
+            Daftar Sebagai Mitra
+        </ion-button>
+
+        <ion-button expand="block" fill="clear" color="medium" (click)="goToLogin()">
+            Sudah terdaftar sebagai mitra? Login di sini
+        </ion-button>
+    </div>
+</ion-content>
